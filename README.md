@@ -28,7 +28,7 @@ A lightweight Python CLI agent for Termux that talks directly to the Gemini API 
 3. Add a convenient alias to `~/.bashrc`:
 
    ```bash
-   echo "alias gemini='python ~/Google-Gemini-CLI-Agent/gemini_agent.py'" >> ~/.bashrc
+   echo "alias gemini='python ~/Google-Gemini-CLI-Agent/GeminiAgent.py'" >> ~/.bashrc
    source ~/.bashrc
    ```
 
