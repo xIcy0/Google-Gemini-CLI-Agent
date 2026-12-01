@@ -44,7 +44,7 @@ gemini
 - **Free Tier & `/search` / `/update`:** Google Search grounding (`google_search`) used by `/search` and `/update` can fail or hit rate/quota limits (`429`) on free-tier API keys or unsupported models. If `/update` or `/search` errors out, toggle web search off with `/search` and use regular prompts.
 - **Shell Command Timeout:** `/run` defaults to a short timeout (e.g., `30` seconds in `GeminiAgentRelease.py`, or longer in newer edits) so hanging commands don't lock up your terminal. You can search for `timeout=` in your script and change the number to whatever fits your workflow.
 - **Keep `api.txt` Local:** Make sure `api.txt` stays untracked and listed in `.gitignore` so you never accidentally push an API key to GitHub.
-- ** Please dont forget to do "export GEMINI_API_KEY="your_key_here" inside ~/.bashrc
+- ** Please dont forget to do `"export GEMINI_API_KEY="your_key_here"` inside `~/.bashrc`
 
 
 ## License
