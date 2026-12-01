@@ -14,3 +14,10 @@ then type
 then
 "cp GeminiAgent.py /data/data/com.termux/files/home"
 now all you need is the api.txt which you can follow the instructions above again
+
+REQUIREMENTS:
+type
+
+alias gemini='python ~/GeminiAgent.py'
+export GEMINI_API_KEY="your_api_key_here"
+export GEMINI_API_KEY="your_api_key_here"
