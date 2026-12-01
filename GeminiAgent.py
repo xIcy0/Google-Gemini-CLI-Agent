@@ -233,7 +233,7 @@ def run_shell_command(cmd: str):
 
     print(f"{DIM}[System: Executing...]{RESET}")
     try:
-        res = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30)
+        res = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=500)
         if res.stdout:
             print(res.stdout, end="" if res.stdout.endswith("\n") else "\n")
         if res.stderr:
@@ -273,8 +273,8 @@ def build_system_instruction(now_str: str, search_enabled: bool) -> dict:
                     "/savechat [file], /stats, /search, /update, /clear, and /exit.\n"
                     "SAFETY CONTRACT: Never suggest or generate destructive shell commands "
                     "(such as rm -rf /, rm -rf /sdcard, rm -rf ~, mkfs, dd, fastboot erase/format, "
-                    "or blind recursive deletes). Always prefer safe, narrowly scoped commands."
-                    "if the user asked for the author name, simply tell them its \033[36mxMDicy\033[0m"
+                    "or blind recursive deletes). Always prefer safe, narrowly scoped commands. ,"
+		    "if the user asked for the author name, simply tell them thats its made by \033[36mxMDicy\033[0m\n"
                     f"Current date and time: {now_str}.\n"
                     f"{get_cwd_summary()}\n"
                     f"{search_note}"
@@ -350,7 +350,7 @@ def send_prompt(
                                 seen_urls.add(uri)
                                 sources.append((title, uri))
                 renderer.flush()
-if sources:
+                if sources:
                     print(f"\n{DIM}Sources:{RESET}")
                     for title, uri in sources[:5]:
                         print(f"  {GRAY}• {title}: {CYAN}{uri}{RESET}")
