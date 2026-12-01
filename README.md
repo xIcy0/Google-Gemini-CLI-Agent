@@ -13,7 +13,7 @@ A lightweight Python CLI agent for Termux that talks directly to the Gemini API 
 1. Clone the repository and enter the directory:
 
    ```bash
-   git clone [https://github.com/xIcy0/Google-Gemini-CLI-Agent.git](https://github.com/xIcy0/Google-Gemini-CLI-Agent.git)
+   git clone https://github.com/xIcy0/Google-Gemini-CLI-Agent.git
    cd Google-Gemini-CLI-Agent
    ```
 
