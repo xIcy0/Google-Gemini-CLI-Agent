@@ -16,8 +16,10 @@ then
 now all you need is the api.txt which you can follow the instructions above again
 
 REQUIREMENTS:
-type
+type these in ~/bashrc
 
+nano ~/.baahrc
 alias gemini='python ~/GeminiAgent.py'
 export GEMINI_API_KEY="your_api_key_here"
 export GEMINI_API_KEY="your_api_key_here"
+and then source ~/.bashrc
