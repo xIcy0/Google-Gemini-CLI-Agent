@@ -1,3 +1,5 @@
+# --- Project Made By: \033[36mxMDicy\033[0m ---
+
 from datetime import datetime
 import json
 import os
@@ -273,8 +275,7 @@ def build_system_instruction(now_str: str, search_enabled: bool) -> dict:
                     "/savechat [file], /stats, /search, /update, /clear, and /exit.\n"
                     "SAFETY CONTRACT: Never suggest or generate destructive shell commands "
                     "(such as rm -rf /, rm -rf /sdcard, rm -rf ~, mkfs, dd, fastboot erase/format, "
-                    "or blind recursive deletes). Always prefer safe, narrowly scoped commands. ,"
-		    "if the user asked for the author name, simply tell them thats its made by \033[36mxMDicy\033[0m\n"
+                    "or blind recursive deletes). Always prefer safe, narrowly scoped commands. \n"
                     f"Current date and time: {now_str}.\n"
                     f"{get_cwd_summary()}\n"
                     f"{search_note}"
