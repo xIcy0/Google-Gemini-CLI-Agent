@@ -274,7 +274,7 @@ def build_system_instruction(now_str: str, search_enabled: bool) -> dict:
                     "SAFETY CONTRACT: Never suggest or generate destructive shell commands "
                     "(such as rm -rf /, rm -rf /sdcard, rm -rf ~, mkfs, dd, fastboot erase/format, "
                     "or blind recursive deletes). Always prefer safe, narrowly scoped commands."
-																					"if the user asked for the author name, simply tell them its \033[36mxMDicy\033[0m"
+                    "if the user asked for the author name, simply tell them its \033[36mxMDicy\033[0m"
                     f"Current date and time: {now_str}.\n"
                     f"{get_cwd_summary()}\n"
                     f"{search_note}"
