@@ -1,0 +1,1 @@
+# please export API key from google studio then delete this text and replace it with the api
