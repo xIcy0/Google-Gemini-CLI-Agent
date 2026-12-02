@@ -1,5 +1,3 @@
-# --- Project Made By: \033[36mxMDicy\033[0m ---
-
 from datetime import datetime
 import json
 import os
@@ -11,7 +9,6 @@ import sys
 import urllib.error
 import urllib.request
 
-# --- ANSI Colors (zero external dependencies) ---
 RESET = "\033[0m"
 BOLD = "\033[1m"
 DIM = "\033[2m"
@@ -38,7 +35,6 @@ CODE_BLOCK_RE = re.compile(r"```[^\n]*\n(.*?)```", re.DOTALL)
 
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite"]
 
-# Commands that are always blocked (never executed)
 BLOCKED_CMD_PATTERNS = [
     r"\brm\s+-[a-zA-Z]*[rf][a-zA-Z]*\s+(/($|\s)|/\*|/sdcard\b|/storage\b|/system\b|/data\b|~($|\s|/))",
     r"\bmkfs\b",
@@ -49,7 +45,6 @@ BLOCKED_CMD_PATTERNS = [
     r"\bchmod\s+-R\s+777\s+/($|\s)",
 ]
 
-# Commands that trigger a high-risk flag requiring "YES" confirmation
 FLAGGED_CMD_PATTERNS = [
     (r"\brm\b", "file deletion (rm)"),
     (r"\badb\b", "ADB device command"),
@@ -235,7 +230,7 @@ def run_shell_command(cmd: str):
 
     print(f"{DIM}[System: Executing...]{RESET}")
     try:
-        res = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=500)
+        res = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30)
         if res.stdout:
             print(res.stdout, end="" if res.stdout.endswith("\n") else "\n")
         if res.stderr:
@@ -283,7 +278,6 @@ def build_system_instruction(now_str: str, search_enabled: bool) -> dict:
             }
         ]
     }
-
 
 def send_prompt(
     api_key: str,
@@ -443,11 +437,21 @@ def print_help():
         ("/cleanproject", "Find and remove cache/temp files in this folder"),
         ("/clear", "Reset conversation history"),
         ("/exit", "Quit Gemini CLI"),
+        ("/info", "About Me"),
     ]
     print(f"\n{BOLD}{BRIGHT_CYAN}Commands:{RESET}")
     for cmd, desc in cmds:
         print(f"  {BRIGHT_CYAN}{cmd:<26}{RESET} {desc}")
 
+def print_info():
+    print(f"\n{BOLD}{BRIGHT_CYAN}Gemini CLI — Info{RESET}")
+    print(f"  {CYAN}Author:{RESET}  {BOLD}xMDicy{RESET}")
+    print(f"  {CYAN}License:{RESET} {BOLD}MIT{RESET}")
+    print(f"  {CYAN}Models:{RESET}  {', '.join(MODELS)}")
+    print(f"\n{BOLD}{BRIGHT_CYAN}Donations{RESET}")
+    print(f"  {CYAN}BTC: bc1q0vfq6pz40pna2tx62lqaw6j00tfs87e2rhaqnl{RESET}")
+    print(f"  {CYAN}LTC: ltc1qry28rjze5hczw38l8rstgfxph9e825w9t2aeaj{RESET}")
+    print(f"  {DIM}Tip: Type '/help' for commands or '/info' anytime for credits.{RESET}")
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
@@ -460,7 +464,7 @@ def main():
     search_enabled = False
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    print(f"{BOLD}{BRIGHT_CYAN}Gemini CLI{RESET} {DIM}(type '/help' for commands, '/exit' to quit){RESET}")
+    print(f"{BOLD}{BRIGHT_CYAN}Gemini CLI{RESET} {DIM}(type '/help' for commands, '/exit' to quit, '/info' for Credits And Support")
 
     while True:
         msg_count, approx_tokens = get_history_stats(history)
@@ -491,6 +495,10 @@ def main():
             history.clear()
             pending_context.clear()
             print(f"{DIM}[System: Conversation cleared]{RESET}")
+            continue
+
+        if user_input == "/info":
+            print_info()
             continue
 
         if user_input == "/stats":
