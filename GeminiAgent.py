@@ -464,7 +464,7 @@ def main():
     search_enabled = False
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    print(f"{BOLD}{BRIGHT_CYAN}Gemini CLI{RESET} {DIM}(type '/help' for commands, '/exit' to quit, '/info' for Credits And Support")
+    print(f"{BOLD}{BRIGHT_CYAN}Gemini CLI{RESET} {DIM}(type '/help' for commands, '/exit' to quit, '/info' for Credits And Support)")
 
     while True:
         msg_count, approx_tokens = get_history_stats(history)
